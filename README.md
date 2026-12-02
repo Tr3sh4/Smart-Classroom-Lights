@@ -1,34 +1,81 @@
-# iot_light_control
+# 💡 Smart Classroom Lights: IoT Lighting System
 
-A new Flutter project.
+**Smart Classroom Lights** is an IoT system that lets users **turn classroom lights on and off using a mobile app**. The Flutter app sends commands to an **ESP32 microcontroller** over Wi-Fi, and the ESP32 controls the light bulbs wired on a breadboard.
 
-## Getting Started
+This project was made at the **Technological Institute of the Philippines – Quezon City**, S.Y. 2025–2026.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## ✨ Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Remote light control** – turn each classroom light on or off from the app
+- **Real-time status** – see which lights are currently on or off
+- **Simple and clean interface** – easy to use for teachers and students
+- **Wireless connection** – the app and the ESP32 communicate over Wi-Fi
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
 
-## Windows quick build fix
+## 🛠️ Tech Stack
 
-If you hit Windows linker/CMake stale-file/permission issues, run:
+### Software
+| Category | Technology |
+|---|---|
+| Mobile App | Flutter |
+| Language (App) | Dart |
+| Language (Hardware) | C/C++ |
+
+### Hardware
+| Component | Purpose |
+|---|---|
+| ESP32 Microcontroller | Receives commands from the app and controls the lights |
+| Breadboard | Holds and connects the circuit |
+| Relay Module / LEDs / Bulbs | The lights being controlled |
+| Jumper Wires | Connect the components |
+
+---
+
+## ⚙️ How It Works
+
+1. The user taps a light switch in the **Flutter app**.
+2. The app sends the command to the **ESP32** through Wi-Fi.
+3. The **ESP32** reads the command and turns the selected light **on or off**.
+4. The app shows the updated status of the light.
+
+---
+
+## 🚀 How to Run
+
+### Mobile App
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Tr3sh4/iot_light_control.git
+   cd iot_light_control
+   ```
+
+2. **Install packages**
+   ```bash
+   flutter pub get
+   ```
+
+3. **Run the app**
+   ```bash
+   flutter run
+   ```
+
+### Hardware
+1. Wire the bulbs or LEDs to the **ESP32** on the breadboard.
+2. Upload the C/C++ code to the ESP32.
+3. Connect the ESP32 and your phone to the **same Wi-Fi network**.
+4. Open the app and start controlling the lights.
+
+---
+
+## 🪟 Windows Quick Build Fix
+
+If you get Windows linker, CMake, or permission errors, run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\windows_build_fix.ps1 -ForceClean
 ```
 
-This removes stale `iot_light_control.exe` and `iot_light_control.ilk`, runs
-`flutter clean`, `flutter pub get`, then `flutter run --debug -d windows`.
-
-- An automatic CMake patch is also added in `windows/CMakeLists.txt` to update
-  frozen `firebase_cpp_sdk_windows/CMakeLists.txt` from 3.1 to 3.5 so builds
-  do not fail due to CMake policy version regression.
-- If needed, set the policy override in Windows shell before running:
-  `setx CMAKE_POLICY_VERSION_MINIMUM 3.5`.
-
+This removes old `iot_light_control.exe` and `iot_light_control.ilk` files, runs `flutter clean` and `flutter pub get`, then runs `flutter run --debug -d windows`.
